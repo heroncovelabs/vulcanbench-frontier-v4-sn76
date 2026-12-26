@@ -135,6 +135,7 @@ __all__ = [
     'stagger',
     'strip',
     'strictly_n',
+    'subfactorial',
     'substrings',
     'substrings_indexes',
     'synchronized',
@@ -246,6 +247,7 @@ def distinct_permutations(
 def derangements(
     iterable: Iterable[_T], r: int | None = None
 ) -> Iterator[tuple[_T, ...]]: ...
+def subfactorial(n: int) -> int: ...
 def intersperse(
     e: _U, iterable: Iterable[_T], n: int = ...
 ) -> Iterator[_T | _U]: ...

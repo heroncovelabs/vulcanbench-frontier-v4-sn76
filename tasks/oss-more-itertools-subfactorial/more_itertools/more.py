@@ -161,6 +161,7 @@ __all__ = [
     'stagger',
     'strip',
     'strictly_n',
+    'subfactorial',
     'substrings',
     'substrings_indexes',
     'synchronized',
@@ -949,6 +950,34 @@ def derangements(iterable, r=None):
         permutations(xs, r=r),
         map(all, map(map, repeat(is_not), repeat(ys), permutations(ys, r=r))),
     )
+
+
+def subfactorial(n):
+    """Return the number of derangements of *n* elements.
+
+    This is the number of permutations of *n* elements with no fixed points,
+    which is the length of :func:`derangements` over an *n*-element iterable.
+
+        >>> [subfactorial(n) for n in range(8)]
+        [1, 0, 1, 2, 9, 44, 265, 1854]
+
+    The result is computed with exact integer arithmetic, without enumerating
+    any permutations.
+
+    If *n* is negative, ``ValueError`` will be raised.
+
+    References:
+
+    * Sizes: https://oeis.org/A000166
+    """
+    if n < 0:
+        raise ValueError('n must be a non-negative integer')
+
+    result = 1
+    for i in range(1, n + 1):
+        result = i * result + (-1 if i % 2 else 1)
+
+    return result
 
 
 def intersperse(e, iterable, n=1):
