@@ -1337,6 +1337,8 @@ def interleave_evenly(iterables, lengths=None):
         raise ValueError('Mismatching number of iterables and lengths.')
 
     dims = len(lengths)
+    if not dims:
+        return
 
     # sort iterables by length, descending
     lengths_permute = sorted(
