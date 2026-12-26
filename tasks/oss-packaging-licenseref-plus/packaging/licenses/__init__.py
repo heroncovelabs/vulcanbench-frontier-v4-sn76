@@ -168,7 +168,8 @@ def canonicalize_license_expression(
                 suffix = ""
 
             if final_token.startswith("licenseref-"):
-                if not license_ref_allowed.match(final_token):
+                # The `+` suffix only applies to license ids, never to LicenseRefs.
+                if suffix or not license_ref_allowed.match(final_token):
                     message = f"Invalid licenseref: {final_token!r}"
                     raise InvalidLicenseExpression(message)
                 normalized_tokens.append(license_refs[final_token] + suffix)
