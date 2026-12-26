@@ -59,6 +59,10 @@ def canonicalize_internal_names(expression: E) -> E:
     # Shared across scopes so a Table referenced from multiple scopes (LATERAL/UNNEST) gets consistent column names
     table_columns: dict[int, dict[str, str]] = {}
 
+    # Likewise for UDTFs (e.g. UNNEST): the same UDTF can be a source in several scopes
+    # (chained correlated UNNESTs), so its alias columns must map consistently everywhere.
+    udtf_columns: dict[int, dict[str, str]] = {}
+
     for scope in traverse_scope(expression):
         scope_expr = scope.expression
         is_output_scope = id(scope_expr) in output_scope_exprs
@@ -124,10 +128,13 @@ def canonicalize_internal_names(expression: E) -> E:
                 if not canon_t:
                     canon_t = next_table()
                     scope_table[table_key] = canon_t
-                else:
+                elif not source.is_udtf:
                     alias_holder = None  # already renamed on a previous encounter
 
-                name_map = {}
+                if source.is_udtf:
+                    name_map = udtf_columns.setdefault(id(src_expr), {})
+                else:
+                    name_map = {}
             else:
                 continue
 
